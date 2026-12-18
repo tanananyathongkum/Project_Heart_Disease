@@ -106,8 +106,6 @@ models, but the TN column shows what they actually do:
 | MLP | FS_RF | 90:10 | SMOTEENN | 0.985 | 0.203 | 0.225 | 28 | 772 | 0.485 |
 | DNN | FS_RF | 90:10 | SMOTEENN | 0.950 | 0.199 | 0.225 | 35 | 765 | 0.471 |
 
-<!-- MLP and DNN TN/FP are derived from Recall and Precision on the 200 / 800 test set -->
-
 Almost every healthy patient is labeled "Yes". Recall is high only because the model predicts
 "Yes" for nearly everyone, so Precision and Accuracy fall to ~0.20, the base rate of the positive
 class.
@@ -186,7 +184,6 @@ and B2, 140 runs)
   results as ADASYN, mostly for the tree models and TabNet. This points to a sampler that was not
   swapped in the training loop. These rows do not change the overall conclusion, but they should
   not be read as independent results.
-  <!-- TODO: re-run the affected notebooks, or remove this bullet once fixed -->
 - **The design is not fully crossed.** Feature-selected runs use the 90:10 split only, and FS_LR
   does not include ResNet or TabNet.
 - **The trained models must not be used** for any real screening or diagnostic purpose.
